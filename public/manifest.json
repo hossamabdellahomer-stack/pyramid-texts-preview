@@ -1,0 +1,20 @@
+{
+  "name": "منصة نصوص الأهرام | Pyramid Texts Platform",
+  "short_name": "نصوص الأهرام",
+  "description": "منصة بحثية لنصوص الأهرام المصرية القديمة بالهيروغليفي والنقل الصوتي والترجمة العربية والإنجليزية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#spells",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#152f59",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

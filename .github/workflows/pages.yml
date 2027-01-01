@@ -1,0 +1,42 @@
+name: Deploy temporary 3-day preview
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check expiry cutoff
+        id: check
+        run: |
+          NOW=$(date -u +%s)
+          EXP=$(date -u -d "2027-01-04T08:45:00Z" +%s)
+          if [ "$NOW" -ge "$EXP" ]; then
+            echo "expired=true" >> "$GITHUB_OUTPUT"
+            rm -rf public/*
+            printf '%s\n' '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>انتهت صلاحية المعاينة</title></head><body style="font-family:system-ui,sans-serif;text-align:center;padding:12vh 20px;background:#fbf8f1;color:#1a2130"><h1>انتهت صلاحية رابط المعاينة المؤقت</h1><p>كان هذا الرابط متاحًا لمدة 3 أيام فقط حتى 2027-01-04 (08:45 UTC).</p><p dir="ltr">This temporary 3-day preview expired on 2027-01-04 at 08:45 UTC.</p></body></html>' > public/index.html
+          else
+            echo "expired=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+      - id: deployment
+        uses: actions/deploy-pages@v4
