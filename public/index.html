@@ -3,12 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>نصوص الأهرام: نموذج أولي</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3f99'/%3E%3Cpath d='M16 6L26 24H6Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#152f59">
 <meta name="description" content="منصة بحثية خاصة لنصوص الأهرام المصرية القديمة في أهرام أوناس وتتي وببي الأول ومرنرع وببي الثاني والملكتين نيت وعنخ إس إن ببي الثانية والملك إيبي: التعاويذ ونسخها، والنص الهيروغليفي والنقل الصوتي، وترجمة عربية وإنجليزية، والبحث بالكلمة والعلامة والقواعد النحوية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="منصة نصوص الأهرام | Pyramid Texts Platform">
+<meta property="og:description" content="13,981 جملة من نصوص الأهرام عبر 8 أهرام: الهيروغليفي والنقل الصوتي وترجمة عربية وإنجليزية موثقة، مع مقارنة متوازية وبحث نحوي وبصري. الإصدار v2027.01.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="منصة نصوص الأهرام | Pyramid Texts Platform">
+<meta name="twitter:description" content="من أوناس إلى إيبي: الهيروغليفي، النقل الصوتي، الترجمة العربية والإنجليزية، ومقارنة النسخ — CC BY-SA 4.0 · v2027.01.">
+<meta name="twitter:image" content="og-card.svg">
+<link rel="preload" href="SetheUnasSigns.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="NewGardiner-sub.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"منصة نصوص الأهرام | Pyramid Texts Research Platform","alternateName":"Pyramid Texts Platform","description":"Digital scholarly corpus of the Old Kingdom Pyramid Texts across eight pyramids (Unas, Teti, Pepi I, Merenre, Pepi II, Neith, Ankhesenpepi II, Ibi) with hieroglyphs, transliteration, Arabic and English translations, syntactic annotation, and wall-order metadata.","version":"v2027.01","dateModified":"2027-01-01","inLanguage":["ar","en","egy"],"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Person","name":"Hossam Abdellah Omar","affiliation":{"@type":"Organization","name":"Minia University"}},"isBasedOn":["K. Sethe, Die altaegyptischen Pyramidentexte I–IV (1908–1922)","UD Egyptian-PC (R. A. Díaz Hernández et al.)","Thesaurus Linguae Aegyptiae / D. Topmann","Unikemet 18.0.0 (Unicode Consortium)"]}</script>
 <script>try{var _t=localStorage.getItem('pttheme');if(_t==='light'||_t==='dark')document.documentElement.dataset.theme=_t}catch(e){}</script>
 <style>
 @font-face {font-family: 'Gentium Book Plus';font-style: normal;font-display: swap;font-weight: 400;src:url("fonts/gentium-book-plus-greek-400-normal.woff2") format("woff2");unicode-range: U+20, U+A0, U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3E1, U+3F0-3FF;}
@@ -332,15 +346,49 @@ dialog#saved-dlg[open]{display:flex;flex-direction:column}
 :root[data-theme=dark] #lang{background:#151c2c;color:#eef0f5}
 :root[data-theme=dark] .btn:not(.ghost),:root[data-theme=dark] .chip.on,:root[data-theme=dark] .k.W{background:#2d5699;color:#fff}
 @media(max-width:700px){.hdr-btn .lbl-t{display:none}}
+dialog.modal-dlg{border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;max-width:640px;width:calc(100vw - 28px);max-height:86vh;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+dialog.modal-dlg::backdrop{background:rgba(10,16,28,.55);backdrop-filter:blur(2px)}
+dialog.modal-dlg[open]{display:flex;flex-direction:column}
+.rep-btn{background:transparent;border:1px solid var(--rule);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--mute);line-height:1.4}
+.rep-btn:hover{border-color:var(--red);color:var(--red)}
+.ver-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(154,112,41,.3);font-family:"Noto Serif",serif}
+.cov-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.cov-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
+.cov-pill b{color:var(--blue)}
+.warn-note{margin:8px 0;padding:8px 12px;border-inline-start:3px solid var(--gold);background:var(--gold-soft);border-radius:6px;font-size:13px}
+.cov-tbl-bar{display:inline-block;width:64px;height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;vertical-align:middle;margin-inline-start:6px}
+.cov-tbl-bar>i{display:block;height:100%;background:var(--blue2);border-radius:4px}
+.ob-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:10px 14px;border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);font-size:14px}
+.ob-bar[hidden]{display:none}
+.ob-steps{display:grid;gap:10px}
+.ob-step{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;gap:10px;align-items:flex-start}
+.ob-step b.num{flex:0 0 26px;height:26px;border-radius:99px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.rep-form{display:grid;gap:10px}
+.rep-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.rep-form select,.rep-form textarea,.rep-form input{width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);padding:7px 9px;font:14px/1.5 "IBM Plex Sans Arabic",sans-serif}
+.rep-form textarea{min-height:80px;resize:vertical}
+.gov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.gov-card{border:1px solid var(--rule);border-radius:10px;padding:11px 13px;background:var(--surface);font-size:14px}
+.gov-card h4{margin:0 0 4px;color:var(--blue);font-size:15px}
+.print-hd{display:none}
+@media print{
+ @page{margin:14mm}
+ body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45}
+ header.top,section.hero,.toolbar,.layers,.fsz,.cite-tabs,.pn,.bm-btn,.cp,.rep-btn,.ob-bar,.skip,dialog,.plan,.rel,.dist-mx,.dist,details.more>summary~p,#loading,footer .own{display:none!important}
+ main.wrap{max-width:none;padding:0}
+ .print-hd{display:block;border-bottom:2px solid #173664;padding-bottom:6px;margin-bottom:10px;font-size:10pt;color:#333}
+ .sent{break-inside:avoid;border:0;border-bottom:1px solid #ccc;padding:7px 0;background:#fff!important;box-shadow:none!important}
+ .hiero{font-size:20pt!important;color:#000!important}
+ .tr{font-size:11pt!important;color:#111!important}
+ .trans{background:#fff!important;border:0!important;border-inline-start:2px solid #9a7029!important;padding:2px 8px!important}
+ .syn{display:block!important}
+ .syn>div{margin-bottom:10px}
+ details.more{border:0!important;padding:0!important;margin-top:10px}
+ details.more>pre.cite{display:block!important;border:1px solid #ccc;padding:6px;font-size:9pt}
+ footer{border-top:1px solid #ccc;margin-top:14px;padding:6px 0;font-size:9pt;color:#444}
+ a{color:#111!important;text-decoration:none!important}
+}
 @supports not (color:light-dark(#fff,#000)){:root[data-theme=dark]{--bg:#0e131e;--surface:#151c2c;--ink:#eef0f5;--mute:#9da6b9;--blue:#8cb2f0;--blue2:#aecaff;--gold:#d6ad5e;--gold-soft:rgba(214,173,94,.16);--red:#f28b82;--panel:#121826;--panel2:#1c2539;--rule:#2a344c;--hl:#554515;--hdr:#0f2240}}
-</style>
-<meta name="robots" content="noindex, nofollow, noarchive">
-<style>
-.exp-bar{background:#9a7029;color:#fff;font:13.5px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;text-align:center;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.25)}
-.exp-bar b{font-weight:600}
-.exp-screen{max-width:560px;margin:14vh auto;padding:32px 24px;background:#fff;border:1px solid #dcd3c1;border-radius:14px;text-align:center;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:#1a2130;box-shadow:0 8px 30px rgba(23,54,100,.1)}
-.exp-screen h1{color:#173664;font-size:24px;margin:0 0 10px}
-.exp-screen p{color:#5c5e68;line-height:1.7;margin:8px 0}
 </style>
 <script>
 (function(){
@@ -355,12 +403,11 @@ dialog#saved-dlg[open]{display:flex;flex-direction:column}
 </script>
 </head>
 <body>
-<div class="exp-bar" id="exp-bar">معاينة عامة مؤقتة لمدة 3 أيام — تُغلق تلقائيًا في <b>4 يناير 2027 · 10:45 ص بتوقيت مصر</b> (08:45 UTC)</div>
 <button type="button" class="skip" id="skip">انتقل إلى المحتوى</button>
 <header class="top"><div class="wrap">
 <a class="brand" href="#spells" id="brand"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L22 20H2L12 3Z" stroke="#d6ad5e" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3L15 20H9L12 3Z" fill="rgba(214,173,94,.28)"/></svg></span><span>نصوص الأهرام<small>نموذج أولي خاص · أهرام الدولة القديمة</small></span></a>
 <nav id="nav"></nav>
-<div class="hdr-acts"><button id="saved-btn" class="hdr-btn" type="button" aria-label="المفضلة"><span aria-hidden="true">☆</span><span class="lbl-t" id="saved-lbl">المفضلة</span><span class="bdg" id="saved-cnt"></span></button><button id="theme" class="hdr-btn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">🌙</button><button id="lang" type="button">English</button></div>
+<div class="hdr-acts"><button id="onboard-btn" class="hdr-btn" type="button" aria-label="دليل سريع"><span aria-hidden="true">?</span><span class="lbl-t" id="onboard-lbl">دليل سريع</span></button><button id="saved-btn" class="hdr-btn" type="button" aria-label="المفضلة"><span aria-hidden="true">☆</span><span class="lbl-t" id="saved-lbl">المفضلة</span><span class="bdg" id="saved-cnt"></span></button><button id="theme" class="hdr-btn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">🌙</button><button id="lang" type="button">English</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -374,9 +421,11 @@ dialog#saved-dlg[open]{display:flex;flex-direction:column}
 <div class="plan" id="plan"></div>
 </div></section>
 
-<main class="wrap"><div id="loading" role="status">جارٍ تحميل البيانات…</div><div id="view"></div></main>
+<main class="wrap"><div class="ob-bar" id="onboard-bar" hidden></div><div id="loading" role="status">جارٍ تحميل البيانات…</div><div id="view"></div></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <dialog id="saved-dlg" aria-labelledby="sd-title"></dialog>
+<dialog id="onboard-dlg" class="modal-dlg" aria-labelledby="ob-title"></dialog>
+<dialog id="report-dlg" class="modal-dlg" aria-labelledby="rp-title"></dialog>
 
 <script>
 {
@@ -475,17 +524,20 @@ function signsOf(str){let o='';for(const raw of str){const c=sxSearch(raw),p=c.c
 
 function featObj(i){const o={};const f=D.feats[i];if(f)for(const kv of f.split('|')){const [k,v]=kv.split('=');o[k]=v}return o}
 
+const PT_VER='v2027.01',PT_DATE='2027-01-01';
 const UI={
 ar:{saved:'المفضلة',savedEmpty:'لا توجد عناصر محفوظة بعد. اضغط ☆ بجانب أي تعويذة أو جملة لحفظها مع ملاحظاتك.',savedSpells:'التعاويذ المحفوظة',savedSents:'الجمل المحفوظة',notePh:'أضف ملاحظة بحثية خاصة…',del:'حذف',close:'إغلاق',expCopy:'نسخ بصيغة Markdown',expDl:'تنزيل .md',save:'حفظ',savedOn:'محفوظة',themeL:'تبديل إلى المظهر الفاتح',themeD:'تبديل إلى المظهر الداكن',startT:'تعاويذ مقترحة للبدء',
 layH:'الهيروغليفي',layTr:'النقل الصوتي',layAr:'العربية',layEn:'الإنجليزية',fsz:'حجم الهيروغليفي',
 mxT:'مصفوفة حضور الفقرات عبر الأهرام',mxLeg:'● نص مباشر · ? غير مؤكدة · ≈ نسخة مقابلة · · غائبة',
 varNote:'الكلمات المظللة بالذهب في المقارنة تختلف عن الشاهد الأول في نفس الفقرة.',
-citeFmt:{plain:'نصي',apa:'APA',chicago:'Chicago',bibtex:'BibTeX'}},
+citeFmt:{plain:'نصي',apa:'APA',chicago:'Chicago',bibtex:'BibTeX'},
+guide:'دليل سريع',guideBar:'أول زيارة؟ تعرّف في دقيقة على تبديل الطبقات والمقارنة المتوازية والطباعة واختصار البحث (/).',dismiss:'إخفاء',printB:'طباعة / PDF',reportB:'إبلاغ عن خطأ',reportT:'إبلاغ علمي منظّم عن خطأ',repCat:'نوع الملاحظة',repCats:{hiero:'نص هيروغليفي',order:'ترتيب العلامات / الخراطيش',tx:'نقل صوتي / قيمة صوتية',ar:'ترجمة عربية',en:'ترجمة إنجليزية',ref:'مرجع / موضع / لوحة'},repNote:'وصف الخطأ والمرجع أو رقم اللوحة (اختياري)',repSend:'إرسال عبر البريد',repCopy:'نسخ البلاغ',repGen:'بلاغ عام عن المنصة',verLbl:'الإصدار العلمي',covH:'الهيروغليفي',covTr:'ترجمة مباشرة',covPar:'ترجمة مقابلة',covWo:'ترتيب جداري'},
 en:{saved:'Saved',savedEmpty:'No saved items yet. Click ☆ next to any spell or sentence to save it with your notes.',savedSpells:'Saved spells',savedSents:'Saved sentences',notePh:'Add a personal study note…',del:'Remove',close:'Close',expCopy:'Copy Markdown',expDl:'Download .md',save:'Save',savedOn:'Saved',themeL:'Switch to light mode',themeD:'Switch to dark mode',startT:'Start here: featured spells',
 layH:'Hieroglyphs',layTr:'Transliteration',layAr:'Arabic',layEn:'English',fsz:'Hieroglyph size',
 mxT:'Section presence across pyramids',mxLeg:'● direct text · ? uncertain · ≈ parallel · · absent',
 varNote:'Gold-underlined words in synoptic view differ from the first witness in that section.',
-citeFmt:{plain:'Plain',apa:'APA',chicago:'Chicago',bibtex:'BibTeX'}}};
+citeFmt:{plain:'Plain',apa:'APA',chicago:'Chicago',bibtex:'BibTeX'},
+guide:'Quick guide',guideBar:'First visit? Learn in one minute how to toggle layers, compare witnesses, print, or press (/) to search.',dismiss:'Hide',printB:'Print / PDF',reportB:'Report issue',reportT:'Structured scholarly error report',repCat:'Issue type',repCats:{hiero:'Hieroglyphic text',order:'Sign order / cartouches',tx:'Transliteration / phonetic value',ar:'Arabic translation',en:'English translation',ref:'Reference / wall position / plate'},repNote:'Describe the issue and cite a plate or reference (optional)',repSend:'Send via email',repCopy:'Copy report',repGen:'General platform report',verLbl:'Release',covH:'Hieroglyphs',covTr:'Direct trans.',covPar:'Parallel trans.',covWo:'Wall order'}};
 const u=k=>UI[L][k];
 const STARTER=[
 ['213',{ar:'بعث أوناس',en:'Resurrection of Unas'},{ar:'«إنك لم تمضِ ميتًا. لقد مضيت حيًا» — مطلع حجرة الدفن',en:'“You have not gone away dead; you have gone away alive”'}],
@@ -504,9 +556,9 @@ function curTheme(){const d=document.documentElement.dataset.theme;if(d==='light
 function updThemeBtn(){const b=$('theme');if(!b)return;const dk=curTheme()==='dark';b.textContent=dk?'☀️':'🌙';b.title=b.ariaLabel=u(dk?'themeL':'themeD')}
 function fillQlist(){const dl=$('qlist');if(!dl)return;const opts=['PT 213','PT 273','PT 217','PT 600','PT 302','§134a','nṯr','nTr','Htp','ꜥnḫ','mr*t','wsjr','ḥr.w','أوزير','حورس','رع','Osiris','Horus','Re','G17','N35','G17 N35'];dl.innerHTML=opts.map(x=>'<option value="'+esc(x)+'">').join('')}
 applyHsize();
-/* serviceWorker disabled on 3-day temporary preview */
 
-async function load(){if(window.__PT_EXPIRED)return;
+
+async function load(){
  const P=['trans.json','lemmas.json'].map(u=>fetch(u).then(r=>r.ok?r.json():{}).then(x=>x&&typeof x==='object'?x:{}).catch(()=>({})));
  const r=await fetch('data.json');if(!r.ok)throw new Error('data.json: HTTP '+r.status);
  const reader=r.body&&r.body.getReader?r.body.getReader():null;let txt;
@@ -526,14 +578,17 @@ async function load(){if(window.__PT_EXPIRED)return;
  $('loading').remove();route();
 }
 
+function updOnboardBar(){const bar=$('onboard-bar');if(!bar)return;const hide=localGet('ptonboard')==='1';bar.hidden=hide;if(!hide)bar.innerHTML='<span>'+esc(u('guideBar'))+'</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost" id="ob-open" style="min-height:30px;padding:3px 10px;font-size:13px">'+esc(u('guide'))+'</button><button type="button" class="rep-btn" id="ob-dim">'+esc(u('dismiss'))+'</button></span>';if($('ob-open'))$('ob-open').onclick=()=>openOnboard();if($('ob-dim'))$('ob-dim').onclick=()=>{localSet('ptonboard','1');bar.hidden=true}}
 function chrome(){
  document.documentElement.lang=L;document.documentElement.dir=t('dir');
  $('brand').innerHTML='<span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L22 20H2L12 3Z" stroke="#d6ad5e" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3L15 20H9L12 3Z" fill="rgba(214,173,94,.28)"/></svg></span><span>'+esc(t('brand'))+'<small>'+esc(t('sub'))+'</small></span>';
  if($('skip'))$('skip').textContent=t('skip');
+ if($('onboard-lbl')){$('onboard-lbl').textContent=u('guide');$('onboard-btn').setAttribute('aria-label',u('guide'))}
  $('lang').textContent=t('other');$('h1').textContent=t('h1');$('lead').textContent=t('lead');
- updThemeBtn();updSavBadge();
+ updThemeBtn();updSavBadge();updOnboardBar();
  $('qbox').placeholder=t('ph');$('qbox').setAttribute('aria-label',t('search'));$('lang').lang=L==='ar'?'en':'ar';$('qbtn').textContent=t('search');$('qhint').textContent=t('qhint');
- $('foot').innerHTML='<a href="#refs">'+esc(t('refsT'))+'</a> · '+esc(t('foot'))+'<address class="own"><b>'+esc(t('own')[0])+'</b><br>'+esc(t('own')[1])+'<br><a href="mailto:hossam.omar@mu.edu.eg"><bdi dir="ltr">hossam.omar@mu.edu.eg</bdi></a></address>';
+ $('foot').innerHTML='<span class="ver-pill" dir="ltr">'+esc(PT_VER)+' · '+esc(PT_DATE)+'</span> · <a href="#refs">'+esc(t('refsT'))+'</a> · <a href="#about">'+esc(t('aboutT'))+'</a> · <button type="button" class="rep-btn" id="foot-rep">⚑ '+esc(u('reportB'))+'</button> · '+esc(t('foot'))+'<address class="own"><b>'+esc(t('own')[0])+'</b><br>'+esc(t('own')[1])+'<br><a href="mailto:hossam.omar@mu.edu.eg"><bdi dir="ltr">hossam.omar@mu.edu.eg</bdi></a></address>';
+ if($('foot-rep'))$('foot-rep').onclick=()=>openReport(null);
  const cur=(location.hash||'#spells').slice(1);
  $('nav').innerHTML=t('nav').map(([h,l])=>'<a href="#'+h+'"'+(cur.startsWith(h)||(h==='spells'&&cur.startsWith('pt-'))||(h==='search'&&/^[ql]-/.test(cur))?' class="on" aria-current="page"':'')+'>'+esc(l)+'</a>').join('');
  if(D){const [ws,nc,nt]=once('nums',()=>[new Set(S.filter(s=>s.k==='W').map(s=>s.s)).size,new Set(S.map(s=>s.k+'|'+s.s)).size,S.reduce((a,s)=>a+s.toks.length,0)]);
@@ -710,7 +765,7 @@ function trBlockHtml(tr,ly){
 function sentHtml(s,hits,opts){
  const hs=hits||new Set(),o=opts||{},ly=o.inSpell?curLay():{h:true,tr:true,ar:L==='ar',en:L==='en'},vs=o.varSet||null;
  const tr=trOf(s),pt=tr?null:parTr(s),showT=ly.ar||ly.en,bmOn=!!SAV.sents[s.id];
- return '<div class="sent" data-i="'+s.i+'"><div class="meta"><a class="go" data-go="'+s.i+'" href="'+hsS(s)+'" title="'+esc(xt('linkS'))+'">'+esc(lab(s.s))+'</a>'+(s.c?' · '+secA(s):'')+' · '+esc(t('kings')[s.k])+' <bdi dir="ltr">('+esc(s.k)+')</bdi>'+(s.m.l?' · '+esc(s.m.l):'')+' <button type="button" class="cp" data-cite="'+s.i+'">'+esc(xt('copyS'))+'</button> <button type="button" class="bm-btn'+(bmOn?' on':'')+'" aria-pressed="'+bmOn+'" data-bm-s="'+s.i+'" title="'+esc(u(bmOn?'savedOn':'save'))+'">'+(bmOn?'★':'☆')+'</button></div>'+
+ return '<div class="sent" data-i="'+s.i+'"><div class="meta"><a class="go" data-go="'+s.i+'" href="'+hsS(s)+'" title="'+esc(xt('linkS'))+'">'+esc(lab(s.s))+'</a>'+(s.c?' · '+secA(s):'')+' · '+esc(t('kings')[s.k])+' <bdi dir="ltr">('+esc(s.k)+')</bdi>'+(s.m.l?' · '+esc(s.m.l):'')+' <button type="button" class="cp" data-cite="'+s.i+'">'+esc(xt('copyS'))+'</button> <button type="button" class="bm-btn'+(bmOn?' on':'')+'" aria-pressed="'+bmOn+'" data-bm-s="'+s.i+'" title="'+esc(u(bmOn?'savedOn':'save'))+'">'+(bmOn?'★':'☆')+'</button> <button type="button" class="rep-btn" data-rep="'+s.i+'" title="'+esc(u('reportB'))+'" aria-label="'+esc(u('reportB'))+'">⚑</button></div>'+
  (ly.h&&s.toks.some(w=>w.h)?'<div class="hiero'+(colMode?' col':'')+'" aria-hidden="true">'+hieroRow(s,hs,vs)+'</div>':'')+
  (s.toks.length?'':'<p class="note">'+esc(xt('noTx'))+'</p>')+(ly.tr?'<div class="tr">'+s.toks.map((w,j)=>(j&&!/^[⸗=]/.test(w.form)?' ':'')+'<span class="t'+(hs.has(j)?' hit':'')+(vs&&!vs.has(ku(w.form))?' var':'')+'" data-j="'+j+'" tabindex="0" role="button">'+esc(tl(w.form))+'</span>').join('')+'</div>':'')+
  (showT&&tr?'<div class="trans st-'+stOf(s)+'"><span class="lbl">'+esc(t(tr[2]===2?'drLbl':tr[2]?'dr1':'transLbl'))+'</span>'+(s.m.u?' <b class="unc">'+esc(t('unc'))+'</b>':'')+trBlockHtml(tr,ly)+(s.m.nt?'<span class="fk">'+esc(s.m.nt[L==='ar'?0:1])+'</span>':'')+(s.m.fk?'<span class="fk">'+esc(s.m.fk===1?t('fk1'):s.m.fk===2?t('fk2'):t('fkL')+': '+s.m.fk[L==='ar'?0:1])+'</span>':'')+(s.m.al?'<span class="fk">'+esc(s.m.al===1?t('al1'):s.m.al===2?t('al2'):t('alL')+': '+s.m.al[L==='ar'?0:1])+'</span>':'')+'</div>':'')+
@@ -753,15 +808,20 @@ const secRng=l=>{l=(l||[]).filter(Boolean);if(!l.length)return '';const simple=/
 const pageUrl=n=>location.href.split('#')[0]+hs(n);
 const today=()=>new Date().toISOString().slice(0,10);
 const SRCC={ar:'النص: K. Sethe, Die altaegyptischen Pyramidentexte I–IV, Leipzig 1908–1922. البيانات: UD Egyptian-PC (R. A. Díaz Hernández وآخرون) وTLA (D. Topmann)، برخصة CC BY-SA 4.0.',en:'Text: K. Sethe, Die altaegyptischen Pyramidentexte I–IV, Leipzig 1908–1922. Data: UD Egyptian-PC (R. A. Díaz Hernández et al.) and TLA (D. Topmann), CC BY-SA 4.0.'};
-function spellCite(n,ks,secs){const ar=L==='ar',sp=ar?'، ':', ',c=(secs||[]).filter(Boolean);return xt('src')+sp+lab(n)+' ('+ks.join(sp)+')'+(c.length?sp+(locSec(n,c[0])?t('lineL')+' ':'Pyr. §')+secRng(c):'')+'. '+pageUrl(n)+' ('+(ar?'تاريخ الاطلاع ':'accessed ')+today()+'). '+SRCC[L]}
+function spellCite(n,ks,secs){const ar=L==='ar',sp=ar?'، ':', ',c=(secs||[]).filter(Boolean);return xt('src')+' ('+PT_VER+')'+sp+lab(n)+' ('+ks.join(sp)+')'+(c.length?sp+(locSec(n,c[0])?t('lineL')+' ':'Pyr. §')+secRng(c):'')+'. '+pageUrl(n)+' ('+(ar?'تاريخ الاطلاع ':'accessed ')+today()+'). '+SRCC[L]}
 /* 570 and 570A/570B, 71 and 71A…: the same text can sit under neighbouring numbers in the two sources */
 function relHtml(n){const m=n.match(/^(\d+)[A-Z]?$/);if(!m)return '';const re=new RegExp('^'+m[1]+'[A-Z]?$'),r=nums.filter(x=>x!==n&&re.test(x));return r.length?'<p class="rel">'+esc(xt('rel'))+': '+r.map(x=>'<a href="'+hs(x)+'">'+esc(lab(x))+'</a>').join(L==='ar'?'، ':', ')+'</p>':''}
 function spellCiteFmt(n,ks,secs,f){
  const c=(secs||[]).filter(Boolean),rng=c.length?(locSec(n,c[0])?'line ':'Pyr. §')+secRng(c):'',dt=today(),yr=dt.slice(0,4),url=pageUrl(n);
- if(f==='apa')return 'Omar, H. A. ('+yr+'). '+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+'). Pyramid Texts Platform (private prototype). Retrieved '+dt+', from '+url;
- if(f==='chicago')return 'Omar, Hossam Abdellah. “'+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+').” Pyramid Texts Platform (private prototype). Accessed '+dt+'. '+url+'.';
- if(f==='bibtex'){const key='pt_'+String(n).replace(/[^A-Za-z0-9]+/g,'_');return '@misc{'+key+',\n  author = {Omar, Hossam Abdellah},\n  title = {'+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+')},\n  howpublished = {Pyramid Texts Platform (private prototype)},\n  year = {'+yr+'},\n  url = {'+url+'},\n  note = {Accessed '+dt+'. Data: Sethe (1908--1922), UD Egyptian-PC, and TLA (CC BY-SA 4.0)}\n}'}
+ if(f==='apa')return 'Omar, H. A. ('+yr+'). '+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+'). Pyramid Texts Platform ('+PT_VER+'). Retrieved '+dt+', from '+url;
+ if(f==='chicago')return 'Omar, Hossam Abdellah. “'+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+').” Pyramid Texts Platform ('+PT_VER+'). Accessed '+dt+'. '+url+'.';
+ if(f==='bibtex'){const key='pt_'+String(n).replace(/[^A-Za-z0-9]+/g,'_');return '@misc{'+key+',\n  author = {Omar, Hossam Abdellah},\n  title = {'+lab(n)+' ('+ks.join(', ')+(rng?', '+rng:'')+')},\n  howpublished = {Pyramid Texts Platform},\n  version = {'+PT_VER+'},\n  year = {'+yr+'},\n  url = {'+url+'},\n  note = {Accessed '+dt+'. Data: Sethe (1908--1922), UD Egyptian-PC, and TLA (CC BY-SA 4.0)}\n}'}
  return spellCite(n,ks,secs);
+}
+function spellCovPills(all){
+ const n=all.length;if(!n)return '';
+ const nh=all.filter(s=>s.toks.some(w=>w.h)).length,nt=all.filter(s=>trOf(s)).length,np=all.filter(s=>!trOf(s)&&parTr(s)).length,nw=all.filter(s=>s.m.wo).length;
+ return '<div class="cov-pills"><span class="cov-pill">'+esc(u('covH'))+': <b>'+fmt(nh)+'/'+fmt(n)+'</b> ('+Math.round(nh/n*100)+'%)</span><span class="cov-pill">'+esc(u('covTr'))+': <b>'+fmt(nt)+'/'+fmt(n)+'</b></span>'+(np?'<span class="cov-pill">'+esc(u('covPar'))+': <b>'+fmt(np)+'</b></span>':'')+(nw?'<span class="cov-pill">'+esc(u('covWo'))+': <b>'+fmt(nw)+'</b></span>':'')+'<span class="ver-pill" dir="ltr">'+esc(PT_VER)+'</span></div>';
 }
 function showSpell(n){
  const v=$('view');const all=byNum.get(n);
@@ -775,7 +835,9 @@ function showSpell(n){
  const tr=all.some(s=>trOf(s)||parTr(s));
  const layBar='<div class="layers" role="group" aria-label="'+esc(u('layH'))+'">'+[['h',u('layH')],['tr',u('layTr')],['ar',u('layAr')],['en',u('layEn')]].map(([k,l])=>'<button type="button" class="chip'+(ly[k]?' on':'')+'" aria-pressed="'+ly[k]+'" data-lay="'+k+'">'+esc(l)+'</button>').join('')+'</div>'+
  '<div class="fsz" role="group" aria-label="'+esc(u('fsz'))+'"><button type="button" id="fsd" aria-label="Smaller">A−</button><span id="fsv">'+HSIZE+'</span><button type="button" id="fsu" aria-label="Larger">A+</button></div>';
- v.innerHTML='<p><a href="#spells">'+(L==='ar'?'→ ':'← ')+esc(t('back'))+'</a></p><div class="spell-hd"><h2>'+esc(lab(n))+(secs[0]?' <span class="meta">'+(locSec(n,secs[0])?esc(t('lineL')+' '+secRng(secs)):'Pyr. §'+esc(secRng(secs)))+'</span>':'')+'</h2><button type="button" class="bm-btn'+(spBm?' on':'')+'" id="bmSp" aria-pressed="'+spBm+'">'+(spBm?'★ '+esc(u('savedOn')):'☆ '+esc(u('save')))+'</button></div>'+
+ const plateWarn=n==='502K'?'<div class="warn-note">'+esc(L==='ar'?'ملاحظة تحقيق: السطر P 502K §2 ما زال معلّقًا على عبارة «[فمك]» لحين مطابقة اللوحة الأصلية بقرار د. حسام (2027-01-01).':'Editorial note: P 502K §2 remains held on “[your mouth]” pending plate verification per Dr. Hossam’s decision (2027-01-01).')+'</div>':'';
+ v.innerHTML='<div class="print-hd">'+esc(t('brand'))+' · '+esc(lab(n))+' · '+esc(PT_VER)+' ('+esc(PT_DATE)+')</div><p><a href="#spells">'+(L==='ar'?'→ ':'← ')+esc(t('back'))+'</a></p><div class="spell-hd"><h2>'+esc(lab(n))+(secs[0]?' <span class="meta">'+(locSec(n,secs[0])?esc(t('lineL')+' '+secRng(secs)):'Pyr. §'+esc(secRng(secs)))+'</span>':'')+'</h2><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost" id="prSp" style="min-height:34px;padding:4px 11px;font-size:13px">🖨 '+esc(u('printB'))+'</button><button type="button" class="bm-btn'+(spBm?' on':'')+'" id="bmSp" aria-pressed="'+spBm+'">'+(spBm?'★ '+esc(u('savedOn')):'☆ '+esc(u('save')))+'</button></span></div>'+
+ spellCovPills(all)+plateWarn+
  '<div>'+top.map(x=>'<span class="tag">'+esc(x[L])+'</span>'+(TN[x.id]?'<p class="note">'+esc(TN[x.id][L==='ar'?0:1])+'</p>':'')).join('')+'</div>'+relHtml(n)+
  distHtml(n,all,ks)+distMatrixHtml(n,all,ks,secs)+statHtml(all)+(PLACE.some(p=>p[0]===spellN(n))?'<p>'+esc(t('placeT'))+': '+PLACE.filter(p=>p[0]===spellN(n)).map(p=>esc(WALLS.find(z=>z.id===p[1])[L])+' ('+esc(t('col'))+' <bdi dir=ltr>'+(p[2]===p[3]?p[2]:p[2]+'–'+p[3])+'</bdi>)').join(L==='ar'?'، ':'; ')+'</p>':'')+
  '<div class="toolbar">'+(ks.length>1?'<button type="button" class="btn ghost" id="syn">'+esc(synMode?t('linear'):t('synoptic'))+'</button>':'')+'<button type="button" class="btn ghost" id="colb">'+esc(colMode?t('rowView'):t('colView'))+'</button><label class="note">'+esc(t('tmT'))+' <select id="tmb">'+['std','all','tub'].map(k=>'<option value="'+k+'"'+(TM===k?' selected':'')+'>'+esc(t('tm_'+k))+'</option>').join('')+'</select></label>'+layBar+'</div>'+
@@ -783,6 +845,7 @@ function showSpell(n){
  '<details class="more"><summary>'+esc(t('citeT'))+'</summary><div class="cite-tabs" role="group">'+['plain','apa','chicago','bibtex'].map(k=>'<button type="button" class="chip'+(CFMT===k?' on':'')+'" aria-pressed="'+(CFMT===k)+'" data-cf="'+k+'">'+esc(u('citeFmt')[k])+'</button>').join('')+'</div><pre class="cite" id="cite-tx">'+esc(spellCiteFmt(n,ks,secs,CFMT))+'</pre><p><button type="button" class="btn ghost" id="cpS">'+esc(t('citeB'))+'</button></p></details>'+(()=>{const i=nums.indexOf(n),a=(m,l)=>m?'<a href="'+hs(m)+'">'+esc(l)+': '+esc(lab(m))+'</a>':'<span></span>';return '<div class="pn">'+a(nums[i-1],xt('prev'))+a(nums[i+1],xt('next'))+'</div>'})();
  for(const b of v.querySelectorAll('[data-jump]'))b.onclick=()=>{if(synMode){synMode=false;showSpell(n)}const e=document.getElementById('kj-'+b.dataset.jump);if(e)e.scrollIntoView({block:'start'})};
  bindTokens(v);
+ $('prSp').onclick=()=>window.print();
  $('bmSp').onclick=()=>{if(SAV.spells[n])delete SAV.spells[n];else SAV.spells[n]={t:Date.now(),note:''};saveSav();showSpell(n)};
  for(const b of v.querySelectorAll('[data-lay]'))b.onclick=()=>{const cur=curLay();cur[b.dataset.lay]=!cur[b.dataset.lay];if(!cur.h&&!cur.tr&&!cur.ar&&!cur.en)cur[b.dataset.lay]=true;LAY=cur;localSet('ptlayers',JSON.stringify(LAY));showSpell(n)};
  $('fsd').onclick=()=>{HSIZE=Math.max(20,HSIZE-2);localSet('pthsize',HSIZE);applyHsize();$('fsv').textContent=HSIZE};
@@ -820,7 +883,30 @@ function showAbout(){
  ['Awaiting review','Scholarly approval decisions for the translations and open readings were recorded on 2027-01-01 (Dr. Hossam Abdellah Omar), including the he (she) rule for masculine ⸗f pronouns referring to Queen Neith. Remaining for final review: the plate for PT 502K §2, the topics, the wall plans, bibliographic checks noted in the review files, and the signs drawn from Sethe’s plates. The syntactic analysis comes from UD Egyptian-PC and the index of gods and places is built automatically from the word tags; neither has yet been part of the platform\u2019s scholarly review. The bibliography was checked for internal consistency; not every entry has been compared with the printed item.'],
  ['Signs and plans',fmt(Object.keys(SX).length)+' signs that fonts lack were traced from Sethe’s plates; their names and Gardiner numbers were checked against shape and sound value in the Unicode list (Unikemet 18), and what stays open is marked “uncertain”. '+fmt(S.reduce((a,s)=>a+s.toks.filter(w=>(w.h||'').includes('□')).length,0))+' words still show a box (□) because the passage is damaged in Sethe\u2019s plate, is not published there, or has not been read yet. Wall positions on the plans come from the TLA data.'],
  ['Licence','The data is under CC BY-SA 4.0, so data built on it is released under the same licence, with attribution. Details are on the References page.']];
- v.innerHTML='<h2>'+esc(t('aboutT'))+'</h2>'+p.map(([h,b])=>'<h3>'+esc(h)+'</h3><p>'+esc(b)+'</p>').join('')+convHtml(ar);
+function coverageHtml(ar){
+ const ks=Object.keys(t('kings')),rows=ks.map(k=>{
+  const ss=S.filter(s=>s.k===k);if(!ss.length)return '';
+  const n=ss.length,nh=ss.filter(s=>s.toks.some(w=>w.h)).length,nt=ss.filter(s=>trOf(s)).length,np=ss.filter(s=>!trOf(s)&&parTr(s)).length,nu=n-nt-np,ntx=ss.filter(s=>s.tx).length,nw=ss.filter(s=>s.m.wo).length,nc=ss.filter(s=>s.m.u).length,hp=Math.round(nh/n*100);
+  return '<tr><td>'+esc(t('kings')[k])+' <code dir="ltr">'+esc(k)+'</code></td><td>'+fmt(n)+'</td><td>'+fmt(nh)+' ('+hp+'%)<span class="cov-tbl-bar" aria-hidden="true"><i style="width:'+hp+'%"></i></span></td><td>'+fmt(nt)+'</td><td>'+fmt(np)+'</td><td>'+fmt(nu)+'</td><td>'+fmt(ntx)+'</td><td>'+fmt(nw)+'</td><td>'+fmt(nc)+'</td></tr>';
+ }).join('');
+ const tot=S.length,th=S.filter(s=>s.toks.some(w=>w.h)).length,tt=S.filter(s=>trOf(s)).length,tp=S.filter(s=>!trOf(s)&&parTr(s)).length,tu=tot-tt-tp;
+ return '<h3>'+esc(ar?'لوحة تغطية البيانات حسب الهرم':'Live data coverage by pyramid')+'</h3>'+
+ '<p class="note">'+esc(ar?'الهيروغليفي متاح في '+fmt(th)+' من '+fmt(tot)+' جملة ('+(th/tot*100).toFixed(1)+'%)؛ الترجمات المباشرة والمقابلة تغطي '+fmt(tt+tp)+' من '+fmt(tot)+' جملة ('+((tt+tp)/tot*100).toFixed(2)+'%)، ولا تبقى سوى '+fmt(tu)+' جملة فارغة في المصدر (PT 731، نيت).':'Hieroglyphs are present in '+fmt(th)+' of '+fmt(tot)+' sentences ('+(th/tot*100).toFixed(1)+'%); direct and parallel translations cover '+fmt(tt+tp)+' of '+fmt(tot)+' ('+((tt+tp)/tot*100).toFixed(2)+'%), leaving only '+fmt(tu)+' empty source entry (PT 731, Neith).')+'</p>'+
+ '<div class="tw"><table><thead><tr>'+(ar?['الهرم','الجمل','الهيروغليفي','ترجمة مباشرة','من موازٍ','بلا ترجمة','TX كامل','ترتيب جداري','غير مؤكدة']:['Pyramid','Sentences','Hieroglyphs','Direct tr.','Parallel','None','Full TX','Wall order','Uncertain']).map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ '<p class="warn-note">'+esc(ar?'أولوية الاستكمال العلمي: استكمال الهيروغليفي في ببي الأول، مرنرع، ببي الثاني، نيت، وعنخ إس إن ببي الثانية (الجدار الشرقي فقط من BIFAO 105/108). موضع معلّق لمطابقة اللوحة: ':'Next scholarly priority: expanding hieroglyphs for Pepi I, Merenre, Pepi II, Neith, and Ankhesenpepi II (east wall only from BIFAO 105/108). Open plate check: ')+'<a href="#pt-502K/PT_Allen_502K_2_Pepi">P 502K §2</a>.</p>';
+}
+function govHtml(ar){
+ return '<h3>'+esc(ar?'الإصدار العلمي والحوكمة':'Release & governance')+' <span class="ver-pill" dir="ltr">'+esc(PT_VER)+' · '+esc(PT_DATE)+'</span></h3>'+
+ '<div class="gov-grid">'+
+ '<div class="gov-card"><h4>'+esc(ar?'سياسة الإصدارات والاستشهاد':'Versioning & citation')+'</h4><p class="note">'+esc(ar?'يُوسم كل إصدار علمي برقم ثابت (vYYYY.MM) يظهر تلقائيًا في صيغ الاستشهاد الأربع وفي استشهاد الجملة الواحدة وتصدير المفضلة.':'Each scholarly release carries a stable tag (vYYYY.MM) embedded in all four citation formats, sentence citations, and saved exports.')+'</p></div>'+
+ '<div class="gov-card"><h4>'+esc(ar?'التراخيص ونسبة المصادر':'Licensing & attribution')+'</h4><p class="note">'+esc(ar?'البيانات منشورة برخصة CC BY-SA 4.0 (UD Egyptian-PC وTLA/AED-TEI). نصوص زيته ملك عام، وUnikemet 18 وفق شروط يونيكود.':'Data is released under CC BY-SA 4.0 (UD Egyptian-PC & TLA/AED-TEI). Sethe is public domain; Unikemet 18 follows Unicode Terms.')+'</p></div>'+
+ '<div class="gov-card"><h4>'+esc(ar?'الإبلاغ العلمي المنظّم':'Structured error reporting')+'</h4><p class="note">'+esc(ar?'استخدم زر ⚑ بجانب أي جملة لإرسال بلاغ منظّم يحمل معرّف الجملة والإصدار والرابط ونوع الملاحظة دون تتبّع خارجي.':'Use the ⚑ button beside any sentence to copy or email a structured report containing sentence ID, release, URL, and issue type—with no third-party tracking.')+'</p><p><button type="button" class="btn ghost" id="ab-rep" style="min-height:32px;padding:3px 10px;font-size:13px">⚑ '+esc(u('reportB'))+'</button> <button type="button" class="btn ghost" id="ab-ob" style="min-height:32px;padding:3px 10px;font-size:13px">? '+esc(u('guide'))+'</button></p></div>'+
+ '<div class="gov-card"><h4>'+esc(ar?'سجل تحديثات v2027.01':'v2027.01 changelog')+'</h4><p class="note">'+esc(ar?'التدقيق الرباعي الشامل (124 تعديلًا)، قرارات الاعتماد العلمي (č̣ṭi̯، W 254، تنقيح «الخاص بـ»)، إصلاحات ترتيب العلامات والخراطيش و21 علامة مركبة، وتنسيق الطباعة وبيانات الفهرسة الأكاديمية.':'4-pillar audit (124 fixes), scholarly decisions (č̣ṭi̯, W 254, Arabic possessive cleanup), sign-order/cartouche & 21 composite-glyph fixes, print CSS, and scholarly SEO/JSON-LD.')+'</p></div>'+
+ '</div>';
+}
+ v.innerHTML='<h2>'+esc(t('aboutT'))+'</h2>'+p.map(([h,b])=>'<h3>'+esc(h)+'</h3><p>'+esc(b)+'</p>').join('')+coverageHtml(ar)+govHtml(ar)+convHtml(ar);
+ if($('ab-rep'))$('ab-rep').onclick=()=>openReport(null);
+ if($('ab-ob'))$('ab-ob').onclick=()=>openOnboard();
 }
 /* conventions: sigla, numbering, positions, brackets, transliteration, review status, search, citation */
 const SIG=[
@@ -1163,14 +1249,56 @@ function route(fromHash){
  else showSpells();
  const g=GOTO!==null&&document.querySelector('#view .sent[data-i="'+GOTO+'"]');GOTO=null;
  if(g){g.classList.add('flash');g.scrollIntoView({block:'center'})}else window.scrollTo(0,back?back.y:0);
- const h2=$('view').querySelector('h2');document.title=(h2?h2.textContent+' · ':'')+t('brand');
+ const h2=$('view').querySelector('h2');document.title=(h2?h2.textContent+' · ':'')+t('brand')+' ('+PT_VER+')';
+ const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.setAttribute('content',document.title);
  const f=fromHash===true&&(g||h2);if(f){f.tabIndex=-1;f.focus({preventScroll:true})}
  qdir();
 }
 /* the search box runs left to right for transliteration and signs, right to left for Arabic */
 function qdir(){const b=$('qbox'),v=b.value;b.dir=/[\u0600-\u06ff]/.test(v)?'rtl':/\S/.test(v)?'ltr':t('dir')}
+function openDlg(dlg){if(!dlg)return;if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')}
+function closeDlg(dlg){if(!dlg)return;if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.removeAttribute('open')}
+function openOnboard(){
+ const dlg=$('onboard-dlg');if(!dlg)return;const ar=L==='ar';
+ const steps=ar?[
+  ['التبديل بين طبقات القراءة','داخل كل تعويذة يمكنك إظهار أو إخفاء الهيروغليفي، والنقل الصوتي (تقليدي / ألن / Tübingen)، والترجمة العربية، والإنجليزية، مع تكبير/تصغير الهيروغليفي (A− / A+).'],
+  ['المقارنة المتوازية والخرائط الجدارية','اضغط «عرض متوازٍ» لمقارنة شاهدَين أو أكثر جنبًا إلى جنب مع إبراز الاختلافات بالذهب، واضغط على أي جدار في مخطط الهرم لفتح تعاويذه مباشرةً.'],
+  ['البحث السريع، الطباعة، والبلاغات العلمية','اضغط / للتركيز على مربع البحث، وEsc لإغلاق النوافذ أو بطاقة الكلمة. يمكنك طباعة أي تعويذة كملف PDF نظيف (🖨)، أو حفظ ملاحظاتك في ☆، أو الإبلاغ العلمي المنظّم عن أي خطأ عبر ⚑.']
+ ]:[
+  ['Toggle reading layers','Inside any spell, independently toggle hieroglyphs, transliteration (traditional / Allen / Tübingen), Arabic, and English, and adjust glyph size (A− / A+).'],
+  ['Synoptic comparison & wall plans','Switch to Synoptic view to compare multiple pyramid witnesses side by side with gold-underlined variants, or click any wall in the floor plan to open its spells.'],
+  ['Fast search, print & structured reporting','Press / to focus search and Esc to close dialogs or word boxes. Export any spell as a clean PDF study sheet (🖨), bookmark notes with ☆, or send a structured report via ⚑.']
+ ];
+ dlg.innerHTML='<div class="sd-hd"><h3 id="ob-title">'+esc(u('guide'))+' · '+esc(PT_VER)+'</h3><button type="button" class="btn ghost" id="ob-x" style="min-height:36px;padding:4px 12px">'+esc(u('close'))+'</button></div><div class="sd-body"><div class="ob-steps">'+steps.map(([h,b],i)=>'<div class="ob-step"><b class="num">'+(i+1)+'</b><div><b>'+esc(h)+'</b><p class="note" style="margin:3px 0 0">'+esc(b)+'</p></div></div>').join('')+'</div></div><div class="sd-ft"><button type="button" class="btn ghost" id="ob-hide">'+esc(u('dismiss'))+'</button><button type="button" class="btn" id="ob-ok">'+esc(ar?'فهمت، ابدأ التصفح':'Got it, start browsing')+'</button></div>';
+ $('ob-x').onclick=()=>closeDlg(dlg);
+ $('ob-hide').onclick=()=>{localSet('ptonboard','1');updOnboardBar();closeDlg(dlg)};
+ $('ob-ok').onclick=()=>{localSet('ptonboard','1');updOnboardBar();closeDlg(dlg)};
+ openDlg(dlg);
+}
+function openReport(s){
+ const dlg=$('report-dlg');if(!dlg)return;const ar=L==='ar';
+ const ctx=s?(lab(s.s)+(s.c?' · '+secTx(s.s,s.c,s.m.r):'')+' · '+t('kings')[s.k]+' ('+s.id+')'):u('repGen');
+ const url=s?location.href.split('#')[0]+hsS(s):location.href;
+ dlg.innerHTML='<div class="sd-hd"><h3 id="rp-title">⚑ '+esc(u('reportT'))+'</h3><button type="button" class="btn ghost" id="rp-x" style="min-height:36px;padding:4px 12px">'+esc(u('close'))+'</button></div><div class="sd-body"><div class="rep-form">'+
+ '<p class="note" style="margin:0"><b>'+esc(ctx)+'</b> · <code dir="ltr">'+esc(PT_VER)+'</code></p>'+
+ '<label>'+esc(u('repCat'))+'<select id="rp-cat">'+Object.entries(u('repCats')).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select></label>'+
+ '<label>'+esc(u('repNote'))+'<textarea id="rp-note" placeholder="'+esc(ar?'مثال: علامة G39 بدلًا من G38، لوحة زيته II ص…':'Example: sign G39 instead of G38, Sethe II p.…')+'"></textarea></label>'+
+ '</div></div><div class="sd-ft"><button type="button" class="btn ghost" id="rp-cp">'+esc(u('repCopy'))+'</button><a class="btn" id="rp-mail" href="#">'+esc(u('repSend'))+'</a></div>';
+ const buildText=()=>{
+  const cat=$('rp-cat').value,catLbl=u('repCats')[cat]||cat,note=$('rp-note').value.trim()||'—';
+  return ['Pyramid Texts Platform — Scholarly Issue Report ('+PT_VER+')','Context: '+ctx,'Type: '+catLbl,'URL: '+url,'Date: '+today(),'Details: '+note].join('\n');
+ };
+ const syncMail=()=>{
+  const subj='[Pyramid Texts '+PT_VER+'] '+(s?s.id:'General feedback');
+  $('rp-mail').href='mailto:hossam.omar@mu.edu.eg?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(buildText());
+ };
+ $('rp-cat').onchange=syncMail;$('rp-note').oninput=syncMail;syncMail();
+ $('rp-x').onclick=()=>closeDlg(dlg);
+ $('rp-cp').onclick=e=>copyTo(e.currentTarget,buildText());
+ openDlg(dlg);
+}
 function exportSavedMd(){
- const out=['# '+(L==='ar'?'ملاحظات ومحفوظات نصوص الأهرام':'Pyramid Texts — Saved Items & Notes'),''];
+ const out=['# '+(L==='ar'?'ملاحظات ومحفوظات نصوص الأهرام':'Pyramid Texts — Saved Items & Notes')+' ('+PT_VER+')',''];
  const spKeys=Object.keys(SAV.spells);
  if(spKeys.length){out.push('## '+u('savedSpells'),'');for(const n of spKeys){out.push('- **'+lab(n)+'** — '+pageUrl(n));if(SAV.spells[n].note)out.push('  - '+SAV.spells[n].note.replace(/\n/g,'\n  '));}out.push('')}
  const stKeys=Object.keys(SAV.sents);
@@ -1184,7 +1312,7 @@ function renderSavedDlg(){
   (spKeys.length?'<h4 style="margin:2px 0;color:var(--blue)">'+esc(u('savedSpells'))+' ('+spKeys.length+')</h4>'+spKeys.map(n=>'<div class="sd-item"><div class="sd-item-top"><a href="'+hs(n)+'" data-sd-go>'+esc(lab(n))+'</a><button type="button" class="bm-btn" data-sd-del-sp="'+esc(n)+'">'+esc(u('del'))+'</button></div><textarea placeholder="'+esc(u('notePh'))+'" data-sd-note-sp="'+esc(n)+'">'+esc(SAV.spells[n].note||'')+'</textarea></div>').join(''):'')+
   (stKeys.length?'<h4 style="margin:6px 0 2px;color:var(--blue)">'+esc(u('savedSents'))+' ('+stKeys.length+')</h4>'+stKeys.map(id=>{const s=byId(id),info=SAV.sents[id];const lbl=s?lab(s.s)+(s.c?' · '+secTx(s.s,s.c):'')+' · '+t('kings')[s.k]:lab(info.s||id);const tr=s&&(trOf(s)||parTr(s));return '<div class="sd-item"><div class="sd-item-top"><a href="'+(s?hsS(s):hs(info.s||''))+'"'+(s?' data-go="'+s.i+'"':'')+' data-sd-go>'+esc(lbl)+'</a><button type="button" class="bm-btn" data-sd-del-st="'+esc(id)+'">'+esc(u('del'))+'</button></div>'+(tr?'<span class="note">'+esc(trTxt(tr).slice(0,180))+'</span>':'')+'<textarea placeholder="'+esc(u('notePh'))+'" data-sd-note-st="'+esc(id)+'">'+esc(info.note||'')+'</textarea></div>'}).join(''):'');
  dlg.innerHTML='<div class="sd-hd"><h3 id="sd-title">'+esc(u('saved'))+'</h3><button type="button" class="btn ghost" id="sd-close" style="min-height:36px;padding:4px 12px">'+esc(u('close'))+'</button></div><div class="sd-body">'+body+'</div><div class="sd-ft"><button type="button" class="btn" id="sd-cp">'+esc(u('expCopy'))+'</button><button type="button" class="btn ghost" id="sd-dl">'+esc(u('expDl'))+'</button></div>';
- const close=()=>{if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.removeAttribute('open')};
+ const close=()=>closeDlg(dlg);
  $('sd-close').onclick=close;
  $('sd-cp').onclick=e=>copyTo(e.currentTarget,exportSavedMd());
  $('sd-dl').onclick=()=>{try{const blob=new Blob([exportSavedMd()],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pyramid-texts-notes.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}catch(e){copyTo($('sd-dl'),exportSavedMd())}};
@@ -1195,12 +1323,18 @@ function renderSavedDlg(){
  for(const tx of dlg.querySelectorAll('[data-sd-note-st]'))tx.oninput=()=>{if(SAV.sents[tx.dataset.sdNoteSt]){SAV.sents[tx.dataset.sdNoteSt].note=tx.value;saveSav()}};
 }
 addEventListener('click',e=>{
+ const rp=e.target.closest('[data-rep]');if(rp){openReport(S[+rp.dataset.rep]||null);return}
  const bm=e.target.closest('[data-bm-s]');if(bm){const s=S[+bm.dataset.bmS];if(!s)return;const on=!SAV.sents[s.id];if(on)SAV.sents[s.id]={s:s.s,c:s.c,k:s.k,t:Date.now(),note:''};else delete SAV.sents[s.id];saveSav();bm.classList.toggle('on',on);bm.setAttribute('aria-pressed',on);bm.textContent=on?'★':'☆';bm.title=u(on?'savedOn':'save');return}
- const c=e.target.closest('[data-cite]');if(c){const s=S[+c.dataset.cite],tr=trOf(s),ar=L==='ar',sp=ar?'، ':', ';copyTo(c,lab(s.s)+(s.c?sp+(locSec(s.s,s.c)?secTx(s.s,s.c,s.m.r):'Pyr. '+secTx(s.s,s.c,s.m.r)):'')+sp+s.k+' ('+t('kings')[s.k]+(s.m.l?sp+s.m.l:'')+'): '+s.toks.map(w=>tl(w.form)).join(' ').replace(/ ([⸗=])/g,'$1')+(tr?' «'+trTxt(tr)+'»':'')+'. '+xt('src')+sp+location.href.split('#')[0]+hsS(s)+' ('+(ar?'الجملة ':'sentence ')+s.id+sp+(ar?'تاريخ الاطلاع ':'accessed ')+today()+'). '+xt('stT')+': '+xt('st_'+stOf(s))+'. '+(s.m.x?'TLA (D. Topmann)':'UD Egyptian-PC (R. A. Díaz Hernández et al.)')+', CC BY-SA 4.0.');return}
+ const c=e.target.closest('[data-cite]');if(c){const s=S[+c.dataset.cite],tr=trOf(s),ar=L==='ar',sp=ar?'، ':', ';copyTo(c,lab(s.s)+(s.c?sp+(locSec(s.s,s.c)?secTx(s.s,s.c,s.m.r):'Pyr. '+secTx(s.s,s.c,s.m.r)):'')+sp+s.k+' ('+t('kings')[s.k]+(s.m.l?sp+s.m.l:'')+'): '+s.toks.map(w=>tl(w.form)).join(' ').replace(/ ([⸗=])/g,'$1')+(tr?' «'+trTxt(tr)+'»':'')+'. '+xt('src')+' ('+PT_VER+')'+sp+location.href.split('#')[0]+hsS(s)+' ('+(ar?'الجملة ':'sentence ')+s.id+sp+(ar?'تاريخ الاطلاع ':'accessed ')+today()+'). '+xt('stT')+': '+xt('st_'+stOf(s))+'. '+(s.m.x?'TLA (D. Topmann)':'UD Egyptian-PC (R. A. Díaz Hernández et al.)')+', CC BY-SA 4.0.');return}
  const a=e.target.closest('a[href^="#"]');if(!a||!D)return;POS[(location.hash||'#spells').slice(1)]={y:scrollY,n:SHOW};NAV=true;if(a.dataset.go)GOTO=+a.dataset.go;if(a.getAttribute('href')===location.hash){e.preventDefault();route()}
 },true);
-$('saved-btn').onclick=()=>{renderSavedDlg();const dlg=$('saved-dlg');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')};
-$('saved-dlg').addEventListener('click',e=>{if(e.target===$('saved-dlg')){if(typeof e.target.close==='function')e.target.close();else e.target.removeAttribute('open')}});
+addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){const qb=$('qbox');if(qb){e.preventDefault();qb.focus();qb.select()}}
+ else if(e.key==='Escape'){for(const id of ['saved-dlg','onboard-dlg','report-dlg']){const d=$(id);if(d&&d.hasAttribute('open'))closeDlg(d)}for(const tb of document.querySelectorAll('.tokbox'))tb.innerHTML=''}
+});
+for(const id of ['saved-dlg','onboard-dlg','report-dlg']){const d=$(id);if(d)d.addEventListener('click',e=>{if(e.target===d)closeDlg(d)})}
+if($('onboard-btn'))$('onboard-btn').onclick=()=>openOnboard();
+$('saved-btn').onclick=()=>{renderSavedDlg();openDlg($('saved-dlg'))};
 $('theme').onclick=()=>{const nx=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;localSet('pttheme',nx);updThemeBtn()};
 $('skip').onclick=()=>{const el=$('view').querySelector('h2')||$('view');el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};
 $('qbox').oninput=qdir;
