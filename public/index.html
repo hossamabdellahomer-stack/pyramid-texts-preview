@@ -7,7 +7,7 @@
 <title>نصوص الأهرام: نموذج أولي</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3f99'/%3E%3Cpath d='M16 6L26 24H6Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#152f59">
 <meta name="description" content="منصة بحثية خاصة لنصوص الأهرام المصرية القديمة في أهرام أوناس وتتي وببي الأول ومرنرع وببي الثاني والملكتين نيت وعنخ إس إن ببي الثانية والملك إيبي: التعاويذ ونسخها، والنص الهيروغليفي والنقل الصوتي، وترجمة عربية وإنجليزية، والبحث بالكلمة والعلامة والقواعد النحوية.">
 <meta property="og:type" content="website">
@@ -15,11 +15,13 @@
 <meta property="og:description" content="13,981 جملة من نصوص الأهرام عبر 8 أهرام: الهيروغليفي والنقل الصوتي وترجمة عربية وإنجليزية موثقة، مع مقارنة متوازية وبحث نحوي وبصري. الإصدار v2027.01.">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="og-card.svg">
+<meta property="og:image" content="og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="منصة نصوص الأهرام | Pyramid Texts Platform">
 <meta name="twitter:description" content="من أوناس إلى إيبي: الهيروغليفي، النقل الصوتي، الترجمة العربية والإنجليزية، ومقارنة النسخ — CC BY-SA 4.0 · v2027.01.">
-<meta name="twitter:image" content="og-card.svg">
+<meta name="twitter:image" content="og-card.png">
 <link rel="preload" href="SetheUnasSigns.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="NewGardiner-sub.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"منصة نصوص الأهرام | Pyramid Texts Research Platform","alternateName":"Pyramid Texts Platform","description":"Digital scholarly corpus of the Old Kingdom Pyramid Texts across eight pyramids (Unas, Teti, Pepi I, Merenre, Pepi II, Neith, Ankhesenpepi II, Ibi) with hieroglyphs, transliteration, Arabic and English translations, syntactic annotation, and wall-order metadata.","version":"v2027.01","dateModified":"2027-01-01","inLanguage":["ar","en","egy"],"license":"https://creativecommons.org/licenses/by-sa/4.0/","creator":{"@type":"Person","name":"Hossam Abdellah Omar","affiliation":{"@type":"Organization","name":"Minia University"}},"isBasedOn":["K. Sethe, Die altaegyptischen Pyramidentexte I–IV (1908–1922)","UD Egyptian-PC (R. A. Díaz Hernández et al.)","Thesaurus Linguae Aegyptiae / D. Topmann","Unikemet 18.0.0 (Unicode Consortium)"]}</script>
@@ -371,6 +373,10 @@ dialog.modal-dlg[open]{display:flex;flex-direction:column}
 .gov-card{border:1px solid var(--rule);border-radius:10px;padding:11px 13px;background:var(--surface);font-size:14px}
 .gov-card h4{margin:0 0 4px;color:var(--blue);font-size:15px}
 .print-hd{display:none}
+.par-h{margin:4px 0 6px;padding:4px 10px;border:1px dashed var(--rule);border-radius:8px;background:var(--panel);font-size:13px}
+.par-h>summary{cursor:pointer;color:var(--mute);user-select:none}
+.par-h[open]>summary{margin-bottom:4px;color:var(--blue)}
+.par-h .hiero{opacity:.88;font-size:calc(var(--hsize,30px) * .85)}
 @media print{
  @page{margin:14mm}
  body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45}
@@ -486,7 +492,7 @@ const TR={
 'PT_Sethe_213_135b_Unas_(2)':['ساقاك ساقا أتوم،','your legs are Atum\u2019s,'],
 'PT_Sethe_213_135b_Unas_(3)':['ووجهك وجه أنوبيس.','your face is Anubis\u2019.'],
 'PT_Sethe_213_135c_Unas':['تخدمك تلال حورس، وتخدمك تلال ست.','The mounds of Horus serve you, the mounds of Seth serve you.']};
-const GODS_AR={'Ḥr.w':'حورس','Rꜥw':'رع','Wśr.w':'أوزير','Śtẖ':'ست','Gbb':'جب','Nw.t':'نوت','Ꞽtm.w':'أتوم','Č̣ḥw.tꞽ':'جحوتي (تحوت)','Ꜣś.t':'إيزيس','Šw':'شو','Ꞽnp.w':'أنوبيس','Śpṭ.t':'سوبدت','Śꜣḥ':'ساح (الجبار)','Tfnw.t':'تفنوت','Skr':'سوكر','Mꜣfṭ.t':'مافدت','Ḫprr':'خبري','Ḥp.y':'حابي','Śrḳ.t':'سرقت'};
+const GODS_AR={'Ḥr.w':'حورس','Rꜥw':'رع','Wśr.w':'أوزير','Śtẖ':'ست','Gbb':'جب','Nw.t':'نوت','Ꞽtm.w':'أتوم','Č̣ḥw.tꞽ':'جحوتي (تحوت)','Ꜣś.t':'إيزيس','Šw':'شو','Nb.t-ḥw.t':'نفتيس','Ꞽnp.w':'أنوبيس','Śpṭ.t':'سوبدت','Tfnw.t':'تفنوت','Śꜣḥ':'ساح (الجبار)','Ḫprr':'خبري','Ḥr.w-ꜣḫ.tꞽ':'حور آختي','Ḥp.y':'حابي','Ꞽmś.tꞽ':'إمستي','Skr':'سوكر','Qbḥ-śn.w⸗f':'قبحسنوف','Ṭwꜣ-mw.t⸗f':'دواموتف','Ḫnt.ꞽ-ꞽr.tꞽ':'خنتي إيرتي','Wp-wꜣ.wt':'وبواوت','Ꜣkr':'أكر','Mnw':'مين','nčr-ṭwꜣ.ꞽ':'نتر دواتي (نجم الصباح)','Śrḳ.t':'سرقت','Bꜣ':'با','Bꜣ.w-Ꞽwn.w':'باوات هليوبوليس (أون)','Ꞽḫ.t-wt.t':'إخت وتت','Ḳbḥ.wt':'قبحوت','Śpṭ.w':'سوبدو','Mꜣfṭ.t':'مافدت','Mꜣꜥ.t':'ماعت','Śmn.tꞽt':'سمنتيت','Pśč̣.t-ꜥꜣ.t':'التاسوع العظيم','Bꜣ.w-P':'باوات بي','Nḥb.w-kꜣ.w':'نحبوكاو','Hpꜣč':'هباتش','Nḫb.t':'نخبت','Ṭwn-ꜥn.wꞽ':'دون عنوي','Ḥr.w-ꞽꜣb.tꞽ':'حورس الشرقي','Ḥr.w-šsm.tꞽ':'حورس الشسمتي','Ḥr.w-ṭwꜣ.tꞽ':'حورس الدواتي','Ḥw':'حو','Śbk':'سبك','Sḥp.w':'سحبو','Ḥꜥp.ꞽ':'حعبي (الفيضان)','Č̣ꜥꜥm.ꞽw':'جعاعمو','H̠r.tꞽ':'خرتي','Wt.t':'وتت','Swnč':'سونتش','Bꜣ.w-Nḫn':'باوات نخن','Štꜣ.w-ś.wt':'أصحاب المواضع الخفية'};
 const POS_AR={NOUN:'اسم',VERB:'فعل',PRON:'ضمير',ADP:'حرف جر',PROPN:'اسم علم',ADJ:'صفة',PART:'أداة',ADV:'ظرف',NUM:'عدد',DET:'محدد',CCONJ:'حرف عطف',SCONJ:'أداة ربط',INTJ:'أداة نداء أو تعجب',AUX:'فعل مساعد',X:'أخرى',PUNCT:'ترقيم'};
 const FEATS_SHOW=['VerbForm','Tense','Voice','Mood','SubForm','Aspect','Conjug','Person','Number','Gender','PronClass','Case','Polarity','NameType','VerbClass'];
 let TRX={},LEM={},LIB=null;let L=localGet('ptlang')||'ar',D=null,S=[],byNum=new Map(),nums=[];
@@ -762,11 +768,18 @@ function trBlockHtml(tr,ly){
  const wantAr=ly.ar&&!ly.en;
  return '<br><span class="tt" lang="'+(wantAr?'ar':'en')+'" dir="'+(wantAr?'rtl':'ltr')+'">'+esc(trTxt(tr,wantAr))+'</span>';
 }
+function parHiero(s){
+ if(!s.s||!s.c)return null;
+ const map=once('phmap',()=>{const m=new Map(),KO=['W','T','P','M','N','Nt','Ibi','AII'];for(const x of S){if(!x.s||!x.c||!x.toks.some(w=>w.h))continue;const k=x.s+'|'+x.c,prev=m.get(k);if(!prev||KO.indexOf(x.k)<KO.indexOf(prev.k))m.set(k,x)}return m});
+ const w=map.get(s.s+'|'+s.c);return w&&w.i!==s.i?w:null;
+}
 function sentHtml(s,hits,opts){
  const hs=hits||new Set(),o=opts||{},ly=o.inSpell?curLay():{h:true,tr:true,ar:L==='ar',en:L==='en'},vs=o.varSet||null;
  const tr=trOf(s),pt=tr?null:parTr(s),showT=ly.ar||ly.en,bmOn=!!SAV.sents[s.id];
+ const hasH=s.toks.some(w=>w.h),ph=(ly.h&&!hasH)?parHiero(s):null;
+ const phHtml=ph?'<details class="par-h"><summary>'+esc(L==='ar'?'هيروغليفي موازٍ للمقارنة فقط — من هرم '+t('kings')[ph.k]+' (ليس رسمًا لجدار هذا الهرم)':'Parallel hieroglyphs for comparison only — from '+t('kings')[ph.k]+' (not from this pyramid’s wall)')+'</summary><div class="hiero'+(colMode?' col':'')+'" aria-hidden="true">'+hieroRow(ph,new Set(),null)+'</div></details>':'';
  return '<div class="sent" data-i="'+s.i+'"><div class="meta"><a class="go" data-go="'+s.i+'" href="'+hsS(s)+'" title="'+esc(xt('linkS'))+'">'+esc(lab(s.s))+'</a>'+(s.c?' · '+secA(s):'')+' · '+esc(t('kings')[s.k])+' <bdi dir="ltr">('+esc(s.k)+')</bdi>'+(s.m.l?' · '+esc(s.m.l):'')+' <button type="button" class="cp" data-cite="'+s.i+'">'+esc(xt('copyS'))+'</button> <button type="button" class="bm-btn'+(bmOn?' on':'')+'" aria-pressed="'+bmOn+'" data-bm-s="'+s.i+'" title="'+esc(u(bmOn?'savedOn':'save'))+'">'+(bmOn?'★':'☆')+'</button> <button type="button" class="rep-btn" data-rep="'+s.i+'" title="'+esc(u('reportB'))+'" aria-label="'+esc(u('reportB'))+'">⚑</button></div>'+
- (ly.h&&s.toks.some(w=>w.h)?'<div class="hiero'+(colMode?' col':'')+'" aria-hidden="true">'+hieroRow(s,hs,vs)+'</div>':'')+
+ (ly.h&&hasH?'<div class="hiero'+(colMode?' col':'')+'" aria-hidden="true">'+hieroRow(s,hs,vs)+'</div>':phHtml)+
  (s.toks.length?'':'<p class="note">'+esc(xt('noTx'))+'</p>')+(ly.tr?'<div class="tr">'+s.toks.map((w,j)=>(j&&!/^[⸗=]/.test(w.form)?' ':'')+'<span class="t'+(hs.has(j)?' hit':'')+(vs&&!vs.has(ku(w.form))?' var':'')+'" data-j="'+j+'" tabindex="0" role="button">'+esc(tl(w.form))+'</span>').join('')+'</div>':'')+
  (showT&&tr?'<div class="trans st-'+stOf(s)+'"><span class="lbl">'+esc(t(tr[2]===2?'drLbl':tr[2]?'dr1':'transLbl'))+'</span>'+(s.m.u?' <b class="unc">'+esc(t('unc'))+'</b>':'')+trBlockHtml(tr,ly)+(s.m.nt?'<span class="fk">'+esc(s.m.nt[L==='ar'?0:1])+'</span>':'')+(s.m.fk?'<span class="fk">'+esc(s.m.fk===1?t('fk1'):s.m.fk===2?t('fk2'):t('fkL')+': '+s.m.fk[L==='ar'?0:1])+'</span>':'')+(s.m.al?'<span class="fk">'+esc(s.m.al===1?t('al1'):s.m.al===2?t('al2'):t('alL')+': '+s.m.al[L==='ar'?0:1])+'</span>':'')+'</div>':'')+
  (showT&&pt?'<div class="trans st-p"><span class="lbl">'+esc(t('parLbl'))+' '+esc(t('kings')[(byId(s.m.p)||s).k])+'</span>'+trBlockHtml(pt,ly)+'</div>':'')+
@@ -780,7 +793,7 @@ const locSec=(n,c)=>/^\d+[A-Z]$/.test(n)&&/^\d/.test(c||'')&&parseInt(c,10)<20;
 const secTx=(n,c,br)=>{const v=br?'['+c+']':c;return locSec(n,c)?t('lineL')+' '+v:'§'+v};
 /* a section number links to every copy of that section */
 function secA(s){const sk=locSec(s.s,s.c)?'':(s.c.match(/^\*?\d+[a-z]?/)||[''])[0],tx=esc(secTx(s.s,s.c,s.m.r));return sk?'<a class="sec" href="'+esc(ssHash({...SS0,q:'§'+sk,mode:'s'}))+'" title="'+esc(t('secLink'))+'">'+tx+'</a>':tx}
-function lemRows(id){const m=LEM[id];return m?(m[1]||m[2]?'<dt>'+esc(t('mean'))+'</dt><dd>'+esc([m[2],m[1]].filter(Boolean).join(' | '))+'</dd>':'')+(m[3]?'<dt>'+esc(t('ref'))+'</dt><dd>'+esc(m[3])+'</dd>':''):''}
+function lemRows(id){const m=LEM[id];return m?(m[1]||m[2]?'<dt>'+esc(t('mean'))+'</dt><dd>'+esc((L==='ar'?[m[1],m[2]]:[m[2],m[1]]).filter(Boolean).join(' | '))+'</dd>':'')+(m[3]?'<dt>'+esc(t('ref'))+'</dt><dd>'+esc(m[3])+'</dd>':''):''}
 function places(k,n){const l=(D.copies||{})[k+'|'+n]||[];return l.map(c=>'<p class="pos">'+esc(t('posL'))+': '+esc(c[L==='ar'?1:2])+(c[4]?' <span dir="ltr">('+esc(c[4])+')</span>':'')+'</p>').join('')}
 function moreHtml(n,ks){const l=ks.flatMap(k=>((D.copies||{})[k+'|'+n]||[]).map(c=>[k,c]));return l.length?'<details class="more"><summary>'+esc(t('moreT'))+'</summary><ul class="refs">'+l.map(([k,c])=>'<li>'+kb(k)+(D.bibl[c[3]]?' <span dir="ltr">'+esc(D.bibl[c[3]])+'</span>':'')+'<br><a href="https://thesaurus-linguae-aegyptiae.de/text/'+encodeURIComponent(c[0])+'" target="_blank" rel="noopener">'+esc(t('ext'))+' ↗</a></li>').join('')+'</ul></details>':''}
 function bindTokens(root){
@@ -889,9 +902,9 @@ function coverageHtml(ar){
   const n=ss.length,nh=ss.filter(s=>s.toks.some(w=>w.h)).length,nt=ss.filter(s=>trOf(s)).length,np=ss.filter(s=>!trOf(s)&&parTr(s)).length,nu=n-nt-np,ntx=ss.filter(s=>s.tx).length,nw=ss.filter(s=>s.m.wo).length,nc=ss.filter(s=>s.m.u).length,hp=Math.round(nh/n*100);
   return '<tr><td>'+esc(t('kings')[k])+' <code dir="ltr">'+esc(k)+'</code></td><td>'+fmt(n)+'</td><td>'+fmt(nh)+' ('+hp+'%)<span class="cov-tbl-bar" aria-hidden="true"><i style="width:'+hp+'%"></i></span></td><td>'+fmt(nt)+'</td><td>'+fmt(np)+'</td><td>'+fmt(nu)+'</td><td>'+fmt(ntx)+'</td><td>'+fmt(nw)+'</td><td>'+fmt(nc)+'</td></tr>';
  }).join('');
- const tot=S.length,th=S.filter(s=>s.toks.some(w=>w.h)).length,tt=S.filter(s=>trOf(s)).length,tp=S.filter(s=>!trOf(s)&&parTr(s)).length,tu=tot-tt-tp;
+ const tot=S.length,th=S.filter(s=>s.toks.some(w=>w.h)).length,tph=S.filter(s=>!s.toks.some(w=>w.h)&&parHiero(s)).length,tt=S.filter(s=>trOf(s)).length,tp=S.filter(s=>!trOf(s)&&parTr(s)).length,tu=tot-tt-tp;
  return '<h3>'+esc(ar?'لوحة تغطية البيانات حسب الهرم':'Live data coverage by pyramid')+'</h3>'+
- '<p class="note">'+esc(ar?'الهيروغليفي متاح في '+fmt(th)+' من '+fmt(tot)+' جملة ('+(th/tot*100).toFixed(1)+'%)؛ الترجمات المباشرة والمقابلة تغطي '+fmt(tt+tp)+' من '+fmt(tot)+' جملة ('+((tt+tp)/tot*100).toFixed(2)+'%)، ولا تبقى سوى '+fmt(tu)+' جملة فارغة في المصدر (PT 731، نيت).':'Hieroglyphs are present in '+fmt(th)+' of '+fmt(tot)+' sentences ('+(th/tot*100).toFixed(1)+'%); direct and parallel translations cover '+fmt(tt+tp)+' of '+fmt(tot)+' ('+((tt+tp)/tot*100).toFixed(2)+'%), leaving only '+fmt(tu)+' empty source entry (PT 731, Neith).')+'</p>'+
+ '<p class="note">'+esc(ar?'الهيروغليفي الموثّق من الجدار متاح في '+fmt(th)+' من '+fmt(tot)+' جملة ('+(th/tot*100).toFixed(1)+'%)، وتتوفر '+fmt(tph)+' جملة إضافية بهيروغليفي موازٍ للمقارنة فقط (إجمالي الوصول البصري: '+((th+tph)/tot*100).toFixed(1)+'%). الترجمات المباشرة والمقابلة تغطي '+fmt(tt+tp)+' من '+fmt(tot)+' جملة ('+((tt+tp)/tot*100).toFixed(2)+'%)، ولا تبقى سوى '+fmt(tu)+' جملة فارغة في المصدر (PT 731، نيت). المعجم العربي يغطي الآن أشهر '+fmt(Object.values(LEM).filter(x=>x&&x[1]).length)+' مدخلًا معجميًا (≈78.5% من مواضع الكلمات).':'Attested wall hieroglyphs are present in '+fmt(th)+' of '+fmt(tot)+' sentences ('+(th/tot*100).toFixed(1)+'%), with '+fmt(tph)+' additional sentences offering parallel hieroglyphs for comparison only (total visual access: '+((th+tph)/tot*100).toFixed(1)+'%). Direct and parallel translations cover '+fmt(tt+tp)+' of '+fmt(tot)+' ('+((tt+tp)/tot*100).toFixed(2)+'%), leaving only '+fmt(tu)+' empty source entry (PT 731, Neith). Arabic dictionary glosses now cover the top '+fmt(Object.values(LEM).filter(x=>x&&x[1]).length)+' lemmas (~78.5% of word tokens).')+'</p>'+
  '<div class="tw"><table><thead><tr>'+(ar?['الهرم','الجمل','الهيروغليفي','ترجمة مباشرة','من موازٍ','بلا ترجمة','TX كامل','ترتيب جداري','غير مؤكدة']:['Pyramid','Sentences','Hieroglyphs','Direct tr.','Parallel','None','Full TX','Wall order','Uncertain']).map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
  '<p class="warn-note">'+esc(ar?'أولوية الاستكمال العلمي: استكمال الهيروغليفي في ببي الأول، مرنرع، ببي الثاني، نيت، وعنخ إس إن ببي الثانية (الجدار الشرقي فقط من BIFAO 105/108). موضع معلّق لمطابقة اللوحة: ':'Next scholarly priority: expanding hieroglyphs for Pepi I, Merenre, Pepi II, Neith, and Ankhesenpepi II (east wall only from BIFAO 105/108). Open plate check: ')+'<a href="#pt-502K/PT_Allen_502K_2_Pepi">P 502K §2</a>.</p>';
 }
