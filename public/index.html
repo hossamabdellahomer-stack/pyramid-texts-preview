@@ -457,10 +457,10 @@ const hs=n=>'#pt-'+encodeURIComponent(n);
 const hsS=s=>hs(s.s)+'/'+encodeURIComponent(s.id);
 
 /* transliteration keys: Egyptological letters or MdC to one search key */
-const UMAP=[['č̣','D'],['ḏ','D'],['ỉ','i'],['i͗','i'],['č','T'],['ṯ','T'],['ꜣ','A'],['ꜥ','a'],['ꞽ','i'],['ı͗','i'],['j','i'],['ḥ','H'],['ḫ','x'],['ẖ','X'],['š','S'],['ś','s'],['ḳ','q'],['ṭ','d']];
+const UMAP=[['č̣','D'],['ḏ','D'],['ỉ','i'],['i͗','i'],['č','T'],['ṯ','T'],['ꜣ','A'],['ꜥ','a'],['ꞽ','i'],['ı͗','i'],['j','i'],['ḥ','H'],['ḫ','x'],['ẖ','X'],['h\u0320','X'],['h\u0331','X'],['š','S'],['ś','s'],['ḳ','q'],['ṭ','d']];
 function keyUni(s){s=s.toLowerCase().normalize('NFC');let o='';for(let i=0;i<s.length;){let m=null;for(const [a,b] of UMAP){if(s.startsWith(a,i)){m=[a,b];break}}if(m){o+=m[1];i+=m[0].length;continue}const c=s[i];if(c==='s'){o+='z'}else if(/[a-z]/.test(c))o+=c;i++}return o}
 function keyMdc(s){let o='';for(const c of s){if('AHXSTD'.includes(c))o+=c;else if(c==='3')o+='A';else if(/[a-zA-Z]/.test(c)){const l=c.toLowerCase();o+=(l==='j'?'i':l)}}return o}
-function lei(x){x=x.normalize('NFC');return x.replace(/\u010d\u0323/g,'ḏ').replace(/\u010c\u0323/g,'Ḏ').replace(/č/g,'ṯ').replace(/Č/g,'Ṯ').replace(/ṭ/g,'d').replace(/Ṭ/g,'D').replace(/s/g,'z').replace(/S/g,'Z').replace(/ś/g,'s').replace(/Ś/g,'S').replace(/ꞽ/g,'ỉ').replace(/Ꞽ/g,'Ỉ').replace(/⸗/g,'=')}
+function lei(x){x=x.normalize('NFC');return x.replace(/\u010d\u0323/g,'ḏ').replace(/\u010c\u0323/g,'Ḏ').replace(/č/g,'ṯ').replace(/Č/g,'Ṯ').replace(/ṭ/g,'d').replace(/Ṭ/g,'D').replace(/s/g,'z').replace(/S/g,'Z').replace(/ś/g,'s').replace(/Ś/g,'S').replace(/ꞽ/g,'ỉ').replace(/Ꞽ/g,'Ỉ').replace(/H\u0320/g,'H\u0331').replace(/h\u0320/g,'ẖ').replace(/⸗/g,'=')}
 let TM=localGet('pttm')||'std';
 if(!['std','all','tub'].includes(TM))TM='std';
 function all2(x){return lei(x).normalize('NFC').replace(/u\u032f/g,'w').replace(/[iỉ]\u032f/g,'j').replace(/ỉ/g,'j').replace(/Ỉ/g,'J').replace(/ḳ/g,'q').replace(/Ḳ/g,'Q').replace(/[=:]/g,'.')}
@@ -469,7 +469,7 @@ const isAscii=s=>/^[\x00-\x7f]*$/.test(s);
 const qkey=s=>(isAscii(s)?keyMdc(s):keyUni(s)).replace(/z/g,'s');
 
 /* hieroglyph renderer: (a:b) stacks, brackets kept */
-function hiero(str){let o='',stack=null;const edit='[]⸢⸣{}<>…□.';for(const c of str){if(c==='('){stack=[''];continue}if(c===')'&&stack){o+='<span class="q">'+stack.map(r=>'<span>'+r+'</span>').join('')+'</span>';stack=null;continue}if(c===':'&&stack){stack.push('');continue}const h=edit.includes(c)?'<span class="ed">'+esc(c)+'</span>':SX[c]?'<span class="sx">'+c+'</span>':esc(c);if(stack)stack[stack.length-1]+=h;else o+=h}if(stack)o+=stack.join('');return o}
+function hiero(str){let o='',stack=null;const edit='[]⸢⸣{}<>…□.';for(const c of str){if(c==='('){if(stack)o+='<span class="ed">(</span>'+stack.join('<span class="ed">:</span>');stack=[''];continue}if(c===')'&&stack){o+='<span class="q">'+stack.map(r=>'<span>'+r+'</span>').join('')+'</span>';stack=null;continue}if(c===':'&&stack){stack.push('');continue}const h=edit.includes(c)?'<span class="ed">'+esc(c)+'</span>':SX[c]?'<span class="sx">'+c+'</span>':esc(c);if(stack)stack[stack.length-1]+=h;else o+=h}if(stack)o+='<span class="ed">(</span>'+stack.join('<span class="ed">:</span>');return o}
 const sxSearch=c=>{const x=SX[c];return x?((x[6]&&D.gard[x[6]])||x[5]||c):c};
 function signsOf(str){let o='';for(const raw of str){const c=sxSearch(raw),p=c.codePointAt(0);if((p>=0x13000&&p<0x14400&&!(p>=0x13430&&p<0x13460))||(p>=0xE100&&p<0xE700))o+=c}return o}
 
