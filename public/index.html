@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>نصوص الأهرام: نموذج أولي</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3f99'/%3E%3Cpath d='M16 6L26 24H6Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#152f59">
@@ -75,7 +75,8 @@ button{cursor:pointer}
 header.top{background:var(--hdr);color:#fff;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--gold);box-shadow:0 2px 12px rgba(10,20,40,.18)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:9px}
 .brand{font-weight:600;font-size:19px;color:#fff;text-decoration:none;margin-inline-end:auto;display:inline-flex;align-items:center;gap:10px}
-.brand-mark{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(214,173,94,.45);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.brand-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#10213b;border:1.5px solid rgba(214,173,94,.7);box-shadow:0 2px 8px rgba(0,0,0,.28);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand small{display:block;font-weight:400;font-size:12px;opacity:.82;line-height:1.3}
 nav{display:flex;flex-wrap:wrap;gap:2px}
 nav a{color:rgba(255,255,255,.9);text-decoration:none;padding:8px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center;position:relative;font-size:15px;transition:background .15s ease,color .15s ease}
@@ -266,7 +267,7 @@ body.inner .hero .wrap{display:block;padding-block:10px}body.inner .searchbar{ma
 .hero .wrap>div:first-child{display:flex;flex-direction:column}
 @media(max-width:700px){
 header.top .wrap{gap:0 10px;padding-block:6px 0}
-.brand{font-size:17px}.brand-mark{width:30px;height:30px}.brand small{font-size:11.5px}
+.brand{font-size:17px}.brand-mark{width:34px;height:34px}.brand small{font-size:11.5px}
 nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:9px 11px;font-size:14px}
 #lang{padding:6px 12px}
@@ -411,7 +412,7 @@ dialog.modal-dlg[open]{display:flex;flex-direction:column}
 <body>
 <button type="button" class="skip" id="skip">انتقل إلى المحتوى</button>
 <header class="top"><div class="wrap">
-<a class="brand" href="#spells" id="brand"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L22 20H2L12 3Z" stroke="#d6ad5e" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3L15 20H9L12 3Z" fill="rgba(214,173,94,.28)"/></svg></span><span>نصوص الأهرام<small>نموذج أولي خاص · أهرام الدولة القديمة</small></span></a>
+<a class="brand" href="#spells" id="brand"><span class="brand-mark" aria-hidden="true"><img src="logo-unas.png" width="40" height="40" alt=""></span><span>نصوص الأهرام<small>نموذج أولي خاص · أهرام الدولة القديمة</small></span></a>
 <nav id="nav"></nav>
 <div class="hdr-acts"><button id="onboard-btn" class="hdr-btn" type="button" aria-label="دليل سريع"><span aria-hidden="true">?</span><span class="lbl-t" id="onboard-lbl">دليل سريع</span></button><button id="saved-btn" class="hdr-btn" type="button" aria-label="المفضلة"><span aria-hidden="true">☆</span><span class="lbl-t" id="saved-lbl">المفضلة</span><span class="bdg" id="saved-cnt"></span></button><button id="theme" class="hdr-btn" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">🌙</button><button id="lang" type="button">English</button></div>
 </div></header>
@@ -562,7 +563,7 @@ function curTheme(){const d=document.documentElement.dataset.theme;if(d==='light
 function updThemeBtn(){const b=$('theme');if(!b)return;const dk=curTheme()==='dark';b.textContent=dk?'☀️':'🌙';b.title=b.ariaLabel=u(dk?'themeL':'themeD')}
 function fillQlist(){const dl=$('qlist');if(!dl)return;const opts=['PT 213','PT 273','PT 217','PT 600','PT 302','§134a','nṯr','nTr','Htp','ꜥnḫ','mr*t','wsjr','ḥr.w','أوزير','حورس','رع','Osiris','Horus','Re','G17','N35','G17 N35'];dl.innerHTML=opts.map(x=>'<option value="'+esc(x)+'">').join('')}
 applyHsize();
-
+);
 
 async function load(){
  const P=['trans.json','lemmas.json'].map(u=>fetch(u).then(r=>r.ok?r.json():{}).then(x=>x&&typeof x==='object'?x:{}).catch(()=>({})));
@@ -587,7 +588,7 @@ async function load(){
 function updOnboardBar(){const bar=$('onboard-bar');if(!bar)return;const hide=localGet('ptonboard')==='1';bar.hidden=hide;if(!hide)bar.innerHTML='<span>'+esc(u('guideBar'))+'</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost" id="ob-open" style="min-height:30px;padding:3px 10px;font-size:13px">'+esc(u('guide'))+'</button><button type="button" class="rep-btn" id="ob-dim">'+esc(u('dismiss'))+'</button></span>';if($('ob-open'))$('ob-open').onclick=()=>openOnboard();if($('ob-dim'))$('ob-dim').onclick=()=>{localSet('ptonboard','1');bar.hidden=true}}
 function chrome(){
  document.documentElement.lang=L;document.documentElement.dir=t('dir');
- $('brand').innerHTML='<span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L22 20H2L12 3Z" stroke="#d6ad5e" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 3L15 20H9L12 3Z" fill="rgba(214,173,94,.28)"/></svg></span><span>'+esc(t('brand'))+'<small>'+esc(t('sub'))+'</small></span>';
+ $('brand').innerHTML='<span class="brand-mark" aria-hidden="true"><img src="logo-unas.png" width="40" height="40" alt=""></span><span>'+esc(t('brand'))+'<small>'+esc(t('sub'))+'</small></span>';
  if($('skip'))$('skip').textContent=t('skip');
  if($('onboard-lbl')){$('onboard-lbl').textContent=u('guide');$('onboard-btn').setAttribute('aria-label',u('guide'))}
  $('lang').textContent=t('other');$('h1').textContent=t('h1');$('lead').textContent=t('lead');
